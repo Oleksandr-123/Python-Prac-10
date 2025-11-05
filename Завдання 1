@@ -1,0 +1,16 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.linspace(0, 10, 100)
+y = x ** np.cos(x)
+
+plt.plot(x, y, color='red', linewidth=2, linestyle='-',
+         label='Y = x^cos(x)')
+
+plt.title('Графік функції Y(x)=x^cos(x)')
+plt.xlabel('x')
+plt.ylabel('Y')
+plt.legend()
+plt.grid(True)
+
+plt.show()
