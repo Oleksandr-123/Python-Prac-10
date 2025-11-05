@@ -1,0 +1,35 @@
+import matplotlib.pyplot as plt
+
+years = list(range(2005, 2025))
+
+ukraine_data = [99.1, 99.2, 99.3, 99.3, 99.4, 99.4, 99.5, 99.5, 99.6, 99.6,
+                99.6, 99.6, 99.7, 99.7, 99.7, 99.7, 99.8, 99.8, 99.8, 99.8]
+usa_data = [98.5, 98.6, 98.7, 98.8, 98.9, 99.0, 99.0, 99.1, 99.1, 99.2,
+            99.2, 99.3, 99.3, 99.4, 99.4, 99.5, 99.5, 99.6, 99.6, 99.7]
+
+plt.plot(years, ukraine_data, label='Ukraine', marker='o')
+plt.plot(years, usa_data, label='USA', marker='s')
+plt.xlabel('Рік')
+plt.ylabel('Рівень грамотності молоді (%)')
+plt.title('Грамотність молоді (15–24 років) за 2005–2024')
+plt.legend()
+plt.grid(True)
+plt.show()
+
+country = input("Введіть назву країни (Ukraine або USA): ").strip().lower()
+
+if country == 'ukraine':
+    data = ukraine_data
+    name = 'Ukraine'
+elif country == 'usa':
+    data = usa_data
+    name = 'USA'
+else:
+    print("Невідома країна.")
+    exit()
+
+plt.bar(years, data, color='lightgreen')
+plt.xlabel('Рік')
+plt.ylabel('Рівень грамотності молоді (%)')
+plt.title(f'Стовпчаста діаграма: {name}')
+plt.show()
